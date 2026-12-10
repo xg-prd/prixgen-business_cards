@@ -55,20 +55,38 @@ a{color:inherit;text-decoration:none}
 .save{background:var(--btn);color:var(--btnink)}
 .copy{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .msg{min-height:20px;text-align:center;font-size:13px;color:var(--sub);margin-top:4px}
+.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:460px;background:transparent;color:var(--ink)}
+.sheet::backdrop{background:rgba(8,20,30,.45)}
+.sheet[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.sh{background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+.sh h2{margin:2px 4px 12px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.opt svg{width:20px;height:20px;color:var(--green)}
+.opt b{display:block;font-size:16px;font-weight:700}.opt small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.cancel{width:100%;min-height:50px;border-radius:14px;border:0;background:transparent;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
 .foot{text-align:center;font-size:12px;color:var(--sub);margin-top:22px}
 </style>
-<nav class="quick" aria-label="Quick contact"><a class="q" href="tel:+919513751111"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span>Call</span></a><a class="q" href="mailto:adarshgopal@prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 5l6.5 5 6.5-5"/></svg><span>Email</span></a><a class="q" href="https://www.prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M2 9h14M9 2c2 2.2 2 11.8 0 14M9 2c-2 2.2-2 11.8 0 14"/></svg><span>Website</span></a></nav>
+<nav class="quick" aria-label="Quick contact"><a class="q" id="callbtn" href="tel:+919513751111" aria-haspopup="dialog"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span>Call</span></a><a class="q" href="mailto:adarshgopal@prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 5l6.5 5 6.5-5"/></svg><span>Email</span></a><a class="q" href="https://www.prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M2 9h14M9 2c2 2.2 2 11.8 0 14M9 2c-2 2.2-2 11.8 0 14"/></svg><span>Website</span></a></nav>
 <section class="office"><div class="oh"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16s5-4.6 5-8.5A5 5 0 0 0 4 7.5C4 11.4 9 16 9 16z"/><circle cx="9" cy="7.5" r="1.8"/></svg><div><div class="ent">Prixgen Tech Solutions Pvt. Ltd.</div><div class="city">Mysuru · India</div></div></div><div class="rows"><a class="row" href="tel:+919513751111"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span>+91 95137 51111</span></a><a class="row" href="mailto:adarshgopal@prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 5l6.5 5 6.5-5"/></svg><span>adarshgopal@prixgen.com</span></a><a class="row" href="https://www.prixgen.com"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M2 9h14M9 2c2 2.2 2 11.8 0 14M9 2c-2 2.2-2 11.8 0 14"/></svg><span>www.prixgen.com</span></a></div></section><section class="office"><div class="oh"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16s5-4.6 5-8.5A5 5 0 0 0 4 7.5C4 11.4 9 16 9 16z"/><circle cx="9" cy="7.5" r="1.8"/></svg><div><div class="ent">Prixgen Technology &amp; Consulting – FZCO</div><div class="city">Dubai · UAE</div></div></div><div class="rows"><a class="row" href="tel:+971547259611"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span>+971 54 725 9611</span></a><a class="row" href="mailto:adarsh@prixgen.ae"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 5l6.5 5 6.5-5"/></svg><span>adarsh@prixgen.ae</span></a><a class="row" href="https://www.prixgen.ae"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M2 9h14M9 2c2 2.2 2 11.8 0 14M9 2c-2 2.2-2 11.8 0 14"/></svg><span>www.prixgen.ae</span></a></div></section>
 <div class="actions">
 <a class="btn save" id="save" href="Adarsh-Gopal.vcf" download="Adarsh-Gopal.vcf" type="text/vcard"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v9M5 7.5 9 11.5l4-4M3 14.5h12"/></svg>Save contact</a>
 <button class="btn copy" id="copy" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="1.5"/><path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12"/></svg>Copy contact details</button>
 </div>
 <div class="msg" id="msg" role="status"></div>
+<dialog class="sheet" id="callsheet" aria-labelledby="callh"><div class="sh"><h2 id="callh">Call Adarsh</h2>
+<a class="opt" href="tel:+919513751111"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span><b>+91 95137 51111</b><small>India · Mysuru</small></span></a>
+<a class="opt" href="tel:+971547259611"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2h3l1.5 4-2 1.2a9 9 0 0 0 4.3 4.3L12 9.5l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 2.5 3.6 1.5 1.5 0 0 1 4 2z"/></svg><span><b>+971 54 725 9611</b><small>UAE · Dubai</small></span></a>
+<button class="cancel" type="button" id="callcancel">Cancel</button></div></dialog>
 <div class="foot">Prixgen · Mysuru · Dubai</div>
 </main>
 <script>
 {
 const VCF="BEGIN:VCARD\r\nVERSION:3.0\r\nN:Gopal;Adarsh;;;\r\nFN:Adarsh Gopal\r\nORG:Prixgen\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+919513751111\r\nTEL;TYPE=WORK,VOICE:+971547259611\r\nEMAIL;TYPE=INTERNET,WORK:adarshgopal@prixgen.com\r\nURL:https://www.prixgen.com\r\nEMAIL;TYPE=INTERNET,WORK:adarsh@prixgen.ae\r\nURL:https://www.prixgen.ae\r\nEND:VCARD\r\n", TXT="Adarsh Gopal\nCEO\nPrixgen Tech Solutions Pvt. Ltd. (Mysuru \u00b7 India)\n+91 95137 51111\nadarshgopal@prixgen.com\nwww.prixgen.com\nPrixgen Technology & Consulting \u2013 FZCO (Dubai \u00b7 UAE)\n+971 54 725 9611\nadarsh@prixgen.ae\nwww.prixgen.ae", FILE="Adarsh-Gopal.vcf";
+const cb=document.getElementById('callbtn'), cs=document.getElementById('callsheet');
+if(cs.showModal){cb.addEventListener('click',e=>{e.preventDefault();cs.showModal()});
+document.getElementById('callcancel').addEventListener('click',()=>cs.close());
+cs.addEventListener('click',e=>{if(e.target===cs)cs.close()});}
 const msg=document.getElementById('msg'), save=document.getElementById('save'), copy=document.getElementById('copy');
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(TXT);msg.textContent='Contact details copied.'}catch(e){msg.textContent='Copy was blocked here. Long-press the details above to copy them.'}});
 }
